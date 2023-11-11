@@ -28,9 +28,9 @@ The following repository was created as a tool to stress and compare performance
 
 [https://github.com/waku-org/test-waku-query](https://github.com/waku-org/test-waku-query)
 
-# Insert test results
+## Insert test results
 
-## Maximum insert throughput
+### Maximum insert throughput
 
 **Scenario**
 
@@ -44,7 +44,7 @@ The following repository was created as a tool to stress and compare performance
 
 Find out the maximum number of concurrent inserts that both *SQLite* and *Postgres* could support, and check whether _Postgres_ behaves better than _SQLite_ or not.
 
-********************Conclusion********************
+**Conclusion**
 
 Messages are lost after a certain threshold, and this message loss is due to limitations in the *Relay* protocol (GossipSub - libp2p.)
 
@@ -60,23 +60,23 @@ In this case, we are comparing *Store* performance by means of Rest service.
 
 ****************Scenario****************
 
-- **node_a:** one `nwaku` node with *Store* and connected to *Postgres.*
-- ****************node_b: one**************** `nwaku` node with *Store* and connected to *SQLite*.
+- node_a: one `nwaku` node with *Store* and connected to *Postgres.*
+- node_b: one `nwaku` node with *Store* and connected to *SQLite*.
 - Both *Postgres* and *SQLite* contain +1 million rows.
-- ************node_c:************ one `nwaku` node with *REST* enabled and acting as a *Store client* for **************node_a.**************
-- ************node_d:************ one `nwaku` node with *REST* enabled and acting as a *Store client* for **************node_b.**************
+- node_c: one `nwaku` node with *REST* enabled and acting as a *Store client* for node_a.
+- node_d: one `nwaku` node with *REST* enabled and acting as a *Store client* for node_b.
 - With `jmeter`, 10 users make *REST* *Store* requests concurrently to each of the “rest” nodes (node_c and node_d.)
 - All `nwaku` nodes running statusteam/nim-waku:v0.19.0
 
 ![Untitled](https://github.com/waku-org/nwaku/assets/128452529/d57476a5-65f5-4730-a549-83a4006b1d63)
 
-**************Results**************
+*Results*
 
-With this, the *******node_b******* brings a higher throughput than the *******node_a*******, and that indicates that the node that uses SQLite performs better. The following shows the measures taken by jmeter with regard to the REST requests.
+With this, the *node_b* brings a higher throughput than the *node_a* and that indicates that the node that uses SQLite performs better. The following shows the measures taken by jmeter with regard to the REST requests.
 
 ![Untitled (1)](https://github.com/waku-org/nwaku/assets/128452529/00063152-7353-4945-ac7b-0cf1a9a0900e)
 
-## Query test results (Rest & Store protocol)
+## Query test results (only Store protocol)
 
 In this test suite, only the Store protocol is being analyzed, i.e. without REST. For that, a go-waku node is used, which acts as *Store* client. On the other hand, we have another go-waku app that publishes random *Relay* messages periodically. Therefore, this can be considered a more realistic approach.
 
