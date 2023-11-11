@@ -68,13 +68,13 @@ In this case, we are comparing *Store* performance by means of Rest service.
 - With `jmeter`, 10 users make *REST* *Store* requests concurrently to each of the “rest” nodes (node_c and node_d.)
 - All `nwaku` nodes running statusteam/nim-waku:v0.19.0
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled.png)
+![Untitled](https://github.com/waku-org/nwaku/assets/128452529/d57476a5-65f5-4730-a549-83a4006b1d63)
 
 **************Results**************
 
 With this, the *******node_b******* brings a higher throughput than the *******node_a*******, and that indicates that the node that uses SQLite performs better. The following shows the measures taken by jmeter with regard to the REST requests.
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%201.png)
+![Untitled (1)](https://github.com/waku-org/nwaku/assets/128452529/00063152-7353-4945-ac7b-0cf1a9a0900e)
 
 ## Query test results (Rest & Store protocol)
 
@@ -82,7 +82,7 @@ In this test suite, only the Store protocol is being analyzed, i.e. without REST
 
 The following diagram shows the topology used:
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%202.png)
+![Untitled (2)](https://github.com/waku-org/nwaku/assets/128452529/d16fcd1f-73d8-4476-9326-1d441b957138)
 
 For that, the next apps were used:
 
@@ -105,13 +105,13 @@ The next results were obtained by running the docker-compose-manual-binaries.yml
 
 In this case, we can see that the SQLite performance is better regarding the store requests.
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%203.png)
+![Untitled (3)](https://github.com/waku-org/nwaku/assets/128452529/36175620-9a34-41d3-97df-114cfdda22ba)
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%204.png)
+![Untitled (4)](https://github.com/waku-org/nwaku/assets/128452529/84e626aa-8274-4304-8bb6-4cb9117305a2)
 
 The following graph shows how the *SQLite* node has blocking periods whereas the *Postgres* always gives a steady rate.
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%205.png)
+![Untitled (5)](https://github.com/waku-org/nwaku/assets/128452529/01f6a93f-d394-4661-9099-9f5a7c59173b)
 
 **Scenario 2**
 
@@ -121,9 +121,9 @@ The following graph shows how the *SQLite* node has blocking periods whereas the
 
 In this case, is more evident that the *SQLite* performs better.
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%206.png)
+![Untitled (6)](https://github.com/waku-org/nwaku/assets/128452529/033d064f-7a30-4bf9-82af-bacb2f8c28dc)
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%207.png)
+![Untitled (7)](https://github.com/waku-org/nwaku/assets/128452529/a7f54469-4535-4806-8bff-624bdda73697)
 
 **Scenario 3**
 
@@ -133,9 +133,9 @@ In this case, is more evident that the *SQLite* performs better.
 
 In this case, the performance is similar regarding the timings. The store rate is bigger in *SQLite* and *Postgres* keeps the same level as in scenario 2.
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%208.png)
+![Untitled (8)](https://github.com/waku-org/nwaku/assets/128452529/57deb95b-43dc-4661-92ed-55646bfbc6ed)
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%209.png)
+![Untitled (9)](https://github.com/waku-org/nwaku/assets/128452529/aef8692e-cc20-45b5-a7ce-9ec1a2c53f30)
 
 ### Comparing archive SQLite & Postgres performance in [nwaku-b452ed8](https://github.com/waku-org/nwaku/tree/b452ed865466a33b7f5b87fa937a8471b28e466e)
 
@@ -149,9 +149,9 @@ The next results were obtained by running the docker-compose-manual-binaries.yml
 
 **Relay rate:** 1 user generating 10msg/sec, 10KB each.
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%2010.png)
+![Untitled (10)](https://github.com/waku-org/nwaku/assets/128452529/e18b5e73-38bf-4c02-9ffa-5b464eb7b89c)
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%2011.png)
+![Untitled (11)](https://github.com/waku-org/nwaku/assets/128452529/1c2c5d0a-ef59-4722-bf6a-7b8b07f2245c)
 
 It cannot be appreciated but the average *****Store***** time was 11ms.
 
@@ -161,9 +161,9 @@ It cannot be appreciated but the average *****Store***** time was 11ms.
 
 **Relay rate:** 1 user generating 10msg/sec, 10KB each.
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%2012.png)
+![Untitled (13)](https://github.com/waku-org/nwaku/assets/128452529/31e975b9-7c50-4a34-bb1b-217840266755)
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%2013.png)
+![Untitled (14)](https://github.com/waku-org/nwaku/assets/128452529/e9bedc34-d40a-4ec2-9c51-e0f6cc345603)
 
 **Scenario 3**
 
@@ -171,9 +171,9 @@ It cannot be appreciated but the average *****Store***** time was 11ms.
 
 **Relay rate:** 1 user generating 10msg/sec, 10KB each.
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%2014.png)
+![Untitled (15)](https://github.com/waku-org/nwaku/assets/128452529/4c2413c8-343b-4bcf-a80c-e62cc124de64)
 
-![Untitled](Postgres%20e33d8e64fa204c4b9dcb1514baf9c582/Untitled%2015.png)
+![Untitled (16)](https://github.com/waku-org/nwaku/assets/128452529/47d8a998-5971-484b-b816-cdc351a42595)
 
 ### Conclusions
 
