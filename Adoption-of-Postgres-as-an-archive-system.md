@@ -12,9 +12,16 @@ Therefore, the *Postgres* adoption is needed to enhance that.
 
 Simply pass the next parameter to *nwaku*
 
-```jsx
+```bash
 --store-message-db-url="postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/postgres
 ```
+
+Notice that this only makes sense if the _nwaku_ has the _Store_ protocol mounted
+```bash
+--store=true
+```
+
+(start the _nwaku_ node with `--help` parameter for more _Store_ options)
 
 # Examples of *nwaku* using *Postgres*
 
@@ -58,21 +65,23 @@ As a conclusion, the bottleneck is within the *Relay* protocol itself and not th
 
 In this case, we are comparing *Store* performance by means of Rest service.
 
-****************Scenario****************
+**Scenario**
 
-- node_a: one `nwaku` node with *Store* and connected to *Postgres.*
-- node_b: one `nwaku` node with *Store* and connected to *SQLite*.
+- node_a: one _nwaku_ node with *Store* and connected to *Postgres.*
+- node_b: one _nwaku_ node with *Store* and using *SQLite*.
 - Both *Postgres* and *SQLite* contain +1 million rows.
-- node_c: one `nwaku` node with *REST* enabled and acting as a *Store client* for node_a.
-- node_d: one `nwaku` node with *REST* enabled and acting as a *Store client* for node_b.
-- With `jmeter`, 10 users make *REST* *Store* requests concurrently to each of the “rest” nodes (node_c and node_d.)
-- All `nwaku` nodes running statusteam/nim-waku:v0.19.0
+- node_c: one _nwaku_ node with *REST* enabled and acting as a *Store client* for node_a.
+- node_d: one _nwaku_ node with *REST* enabled and acting as a *Store client* for node_b.
+- With _jmeter_, 10 users make *REST* *Store* requests concurrently to each of the “rest” nodes (node_c and node_d.)
+- All _nwaku_ nodes running statusteam/nim-waku:v0.19.0
+
+[This](https://github.com/waku-org/test-waku-query/blob/master/docker/jmeter/http_store_requests.jmx) is the _jmeter_ project used.
 
 ![Untitled](https://github.com/waku-org/nwaku/assets/128452529/d57476a5-65f5-4730-a549-83a4006b1d63)
 
 *Results*
 
-With this, the *node_b* brings a higher throughput than the *node_a* and that indicates that the node that uses SQLite performs better. The following shows the measures taken by jmeter with regard to the REST requests.
+With this, the *node_b* brings a higher throughput than the *node_a* and that indicates that the node that uses SQLite performs better. The following shows the measures taken by _jmeter_ with regard to the REST requests.
 
 ![Untitled (1)](https://github.com/waku-org/nwaku/assets/128452529/00063152-7353-4945-ac7b-0cf1a9a0900e)
 
