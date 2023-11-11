@@ -1,22 +1,22 @@
 # Epic
 
-The *Nim Waku Node*, *nwaku*, has the capability of archiving messages until a certain limit (e.g. 30 days) so that other nodes can synchronize their message history throughout the *****Store***** protocol.
+The *Nim Waku Node*, *nwaku*, has the capability of archiving messages until a certain limit (e.g. 30 days) so that other nodes can synchronize their message history throughout the *Store* protocol.
 
-The *********nwaku********* originally used **********SQLite********** to archive messages but this has an impact on the node. *****Nwaku***** is single-threaded and therefore, any ******SQLite****** operation impacts the performance of other protocols, like ************Relay.************
+The *nwaku* originally used *SQLite* to archive messages but this has an impact on the node. *Nwaku* is single-threaded and therefore, any *SQLite* operation impacts the performance of other protocols, like *Relay.*
 
-Therefore, the ********Postgres******** adoption is needed to enhance that.
+Therefore, the *Postgres* adoption is needed to enhance that.
 
 [https://github.com/waku-org/nwaku/issues/1888](https://github.com/waku-org/nwaku/issues/1888)
 
-# How to connect the *****nwaku***** to *Postgres*
+# How to connect the *nwaku* to *Postgres*
 
-Simply pass the next parameter to *****nwaku*****:
+Simply pass the next parameter to *nwaku*
 
 ```jsx
 --store-message-db-url="postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/postgres
 ```
 
-# Examples of *******nwaku******* using ********Postgres********
+# Examples of *nwaku* using *Postgres*
 
 [https://github.com/waku-org/nwaku-compose](https://github.com/waku-org/nwaku-compose)
 
@@ -24,7 +24,7 @@ Simply pass the next parameter to *****nwaku*****:
 
 # Stress tests
 
-The following repository was created as a tool to stress and compare performance between *nwaku* + *Postgres* and *nwaku* + *SQLite*:
+The following repository was created as a tool to stress and compare performance between *nwaku*+*Postgres* and *nwaku*+*SQLite*:
 
 [https://github.com/waku-org/test-waku-query](https://github.com/waku-org/test-waku-query)
 
@@ -34,25 +34,25 @@ The following repository was created as a tool to stress and compare performance
 
 **Scenario**
 
-- 1 node subscribed to pubsubtopic ‘x’ and the *****Store***** protocol mounted.
+- 1 node subscribed to pubsubtopic ‘x’ and the *Store* protocol mounted.
 - ‘n’ nodes connected to the “store” node, and publishing messages simultaneously to pubsubtopic ‘x’.
-- All nodes running locally in a ************Dell Latitude 7640************.
+- All nodes running locally in a *Dell Latitude 7640*.
 - Each published message is fixed, 1.4 KB: [publish_one_client.sh](https://github.com/waku-org/test-waku-query/blob/master/sh/publish_one_client.sh)
 - The next script is used to simulate multiple nodes publishing messages: [publish_multiple_clients.sh](https://github.com/waku-org/test-waku-query/blob/fe7061a21eb14395e723402face755c826077aec/sh/publish_multiple_clients.sh)
 
 **Sought goal**
 
-Find out the maximum number of concurrent inserts that both ******SQLite****** and ********Postgres******** could support, and check whether _Postgres_ behaves better than _SQLite_ or not.
+Find out the maximum number of concurrent inserts that both *SQLite* and *Postgres* could support, and check whether _Postgres_ behaves better than _SQLite_ or not.
 
 ********************Conclusion********************
 
-Messages are lost after a certain threshold, and this message loss is due to limitations in the *****Relay***** protocol (GossipSub - libp2p.)
+Messages are lost after a certain threshold, and this message loss is due to limitations in the *Relay* protocol (GossipSub - libp2p.)
 
-For example, if we set 30 nodes publishing 300 messages simultaneously, then 8997 rows were stored and not the expected 9000, in both ******SQLite****** and ********Postgres******** databases.
+For example, if we set 30 nodes publishing 300 messages simultaneously, then 8997 rows were stored and not the expected 9000, in both *SQLite* and *Postgres* databases.
 
 The reason why few messages were lost is because the message rate was higher than the *relay* protocol can support, and therefore a few messages were not stored. In this example, the test took 38.8’’, and therefore, the node was receiving 232 msgs/sec, which is much more than the normal rate a node will work with, which is ~10 msgs/sec (rate extracted from Grafana’s stats for the *status.prod* fleet.)
 
-As a conclusion, the bottleneck is within the *****Relay***** protocol itself and not the underlying databases. Or, in other words, both *SQLite* and *Postgres* can support the maximum insert rate a waku node will operate with in normal conditions.
+As a conclusion, the bottleneck is within the *Relay* protocol itself and not the underlying databases. Or, in other words, both *SQLite* and *Postgres* can support the maximum insert rate a Waku node will operate within normal conditions.
 
 ## Query test results (jmeter)
 
@@ -99,7 +99,7 @@ The next results were obtained by running the docker-compose-manual-binaries.yml
 
 **Scenario 1**
 
-**********************Store rate:********************** 1 user generating 1 store-req/sec.
+**Store rate:** 1 user generating 1 store-req/sec.
 
 **Relay rate:** 1 user generating 10msg/sec, 10KB each.
 
@@ -115,7 +115,7 @@ The following graph shows how the *SQLite* node has blocking periods whereas the
 
 **Scenario 2**
 
-**********************Store rate:********************** 10 users generating 1 store-req/sec.
+**Store rate:** 10 users generating 1 store-req/sec.
 
 **Relay rate:** 1 user generating 10msg/sec, 10KB each.
 
@@ -127,7 +127,7 @@ In this case, is more evident that the *SQLite* performs better.
 
 **Scenario 3**
 
-**********************Store rate:********************** 25 users generating 1 store-req/sec.
+**Store rate:** 25 users generating 1 store-req/sec.
 
 **Relay rate:** 1 user generating 10msg/sec, 10KB each.
 
@@ -139,13 +139,13 @@ In this case, the performance is similar regarding the timings. The store rate i
 
 ### Comparing archive SQLite & Postgres performance in [nwaku-b452ed8](https://github.com/waku-org/nwaku/tree/b452ed865466a33b7f5b87fa937a8471b28e466e)
 
-This nwaku commit is after a few ************Postgres************ optimizations were applied.
+This nwaku commit is after a few **Postgres** optimizations were applied.
 
 The next results were obtained by running the docker-compose-manual-binaries.yml from [test-waku-queryc078075](https://github.com/waku-org/test-waku-query/tree/c07807597faa781ae6c8c32eefdf48ecac03a7ba) in the sandbox machine (metal-01.he-eu-hel1.wakudev.misc.statusim.net.)
 
 **Scenario 1**
 
-**********************Store rate:********************** 1 user generating 1 store-req/sec.
+**Store rate** 1 user generating 1 store-req/sec.
 
 **Relay rate:** 1 user generating 10msg/sec, 10KB each.
 
@@ -157,7 +157,7 @@ It cannot be appreciated but the average *****Store***** time was 11ms.
 
 **Scenario 2**
 
-**********************Store rate:********************** 10 users generating 1 store-req/sec.
+**Store rate:** 10 users generating 1 store-req/sec.
 
 **Relay rate:** 1 user generating 10msg/sec, 10KB each.
 
@@ -167,7 +167,7 @@ It cannot be appreciated but the average *****Store***** time was 11ms.
 
 **Scenario 3**
 
-**********************Store rate:********************** 25 users generating 1 store-req/sec.
+**Store rate:** 25 users generating 1 store-req/sec.
 
 **Relay rate:** 1 user generating 10msg/sec, 10KB each.
 
@@ -177,10 +177,10 @@ It cannot be appreciated but the average *****Store***** time was 11ms.
 
 ### Conclusions
 
-After comparing both systems, *SQLite* performs much better than ********Postgres********. However, a benefit of using ********Postgres******** is that it performs asynchronous operations, and therefore doesn’t consume cpu time that would better invested in *****Relay*****, for example.
+After comparing both systems, *SQLite* performs much better than *Postgres* However, a benefit of using *Postgres* is that it performs asynchronous operations, and therefore doesn’t consume CPU time that would be better invested in *Relay* for example.
 
-Remember that `nwaku` is single-threaded and *******chronos******* performs orchestration among a bunch of async tasks, and therefore it is not a good practice to block the whole `nwaku` process in a query, as happens with ******SQLite******.
+Remember that `nwaku` is single-threaded and *chronos* performs orchestration among a bunch of async tasks, and therefore it is not a good practice to block the whole `nwaku` process in a query, as happens with *SQLite*
 
-After applying a few ********Postgres******** enhancements, it can be noticed that the use of concurrent *****Store***** queries doesn’t go below the 250ms barrier. The reason of that is that most of the time is being consumed in [this point](https://github.com/waku-org/nwaku/blob/6da1aeec5370bb1c116509e770178cca2662b69c/waku/common/databases/db_postgres/dbconn.nim#L124). The `libpqisBusy()` function indicates that the connection is still busy even the queries finished.
+After applying a few *Postgres* enhancements, it can be noticed that the use of concurrent *Store* queries doesn’t go below the 250ms barrier. The reason for that is that most of the time is being consumed in [this point](https://github.com/waku-org/nwaku/blob/6da1aeec5370bb1c116509e770178cca2662b69c/waku/common/databases/db_postgres/dbconn.nim#L124). The `libpqisBusy()` function indicates that the connection is still busy even the queries finished.
 
-Notice however, that we normally have a rate below 1100 req/minute in `[status.prod](http://status.prod)` fleet (checked November 7, 2023.)
+Notice, however, that we normally have a rate below 1100 req/minute in [status.prod](http://status.prod) fleet (checked November 7, 2023.)
