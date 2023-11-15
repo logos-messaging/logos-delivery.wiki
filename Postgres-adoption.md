@@ -154,7 +154,7 @@ The next results were obtained by running the docker-compose-manual-binaries.yml
 
 **Scenario 1**
 
-**Store rate** 1 user generating 1 store-req/sec.
+**Store rate** 1 user generating 1 store-req/sec. Notice that the current Store query used generates pagination which provokes more subsequent queries than the 1 req/sec that would be expected without pagination.
 
 **Relay rate:** 1 user generating 10msg/sec, 10KB each.
 
@@ -166,7 +166,7 @@ It cannot be appreciated but the average *****Store***** time was 11ms.
 
 **Scenario 2**
 
-**Store rate:** 10 users generating 1 store-req/sec.
+**Store rate:** 10 users generating 1 store-req/sec. Notice that the current Store query used generates pagination which provokes more subsequent queries than the 10 req/sec that would be expected without pagination.
 
 **Relay rate:** 1 user generating 10msg/sec, 10KB each.
 
@@ -176,7 +176,7 @@ It cannot be appreciated but the average *****Store***** time was 11ms.
 
 **Scenario 3**
 
-**Store rate:** 25 users generating 1 store-req/sec.
+**Store rate:** 25 users generating 1 store-req/sec. Notice that the current Store query used generates pagination which provokes more subsequent queries than the 25 req/sec that would be expected without pagination. 
 
 **Relay rate:** 1 user generating 10msg/sec, 10KB each.
 
