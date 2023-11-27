@@ -193,3 +193,47 @@ Remember that _nwaku_ is single-threaded and *chronos* performs orchestration am
 After applying a few *Postgres* enhancements, it can be noticed that the use of concurrent *Store* queries doesn’t go below the 250ms barrier. The reason for that is that most of the time is being consumed in [this point](https://github.com/waku-org/nwaku/blob/6da1aeec5370bb1c116509e770178cca2662b69c/waku/common/databases/db_postgres/dbconn.nim#L124). The `libpqisBusy()` function indicates that the connection is still busy even the queries finished.
 
 Notice that we usually have a rate below 1100 req/minute in _status.prod_ fleet (checked November 7, 2023.)
+
+-----------------------------
+
+## Performance analysis when multiple nodes connect to a single database
+
+This study aims to look for possible issues when having only one single database while several Waku nodes insert or retrieve data from it.
+The following diagram shows the scenery used for such analysis.
+
+![digram_multiple_nodes_one_database](https://github.com/waku-org/nwaku/assets/128452529/3208d198-25b5-498c-bae4-0a9395c1eae6)
+
+There are three nim-waku nodes that are connected to the same database and all of them are trying to write messages to the same _PostgreSQL_ instance. With that, it is very common to see errors like:
+```
+ERR 2023-11-27 13:18:07.575+00:00 failed to insert message                   topics="waku archive" tid=2921 file=archive.nim:111 err="error in runStmt: error in dbConnQueryPrepared calling waitQueryToFinish: error in query: ERROR:  duplicate key value violates unique constraint \"messageindex\"\nDETAIL:  Key (storedat, id, pubsubtopic)=(1701091087417938405, 479c95bbf74222417abf76c7f9c480a6790e454374dc4f59bbb15ca183ce1abd, /waku/2/default-waku/proto) already exists.\n
+```
+
+The `db-postgres-hammer` is aimed to stress the database from the `select` point of view. It performs `N` concurrent `select` queries with a certain rate.
+
+### Results
+
+The following results were obtained by using the sandbox machine (metal-01.he-eu-hel1.wakudev.misc) and running nim-waku nodes from https://github.com/waku-org/nwaku/commit/b452ed865466a33b7f5b87fa937a8471b28e466e and using the `test-waku-query` project from https://github.com/waku-org/test-waku-query/tree/fef29cea182cc744c7940abc6c96d38a68739356
+
+The following shows the results
+
+1. Two `nwaku-postgres-additional` inserting messages plus 50 `db-postgres-hammer` making 10 `selects` per second each.
+
+![image](https://github.com/waku-org/nwaku/assets/128452529/7c268a3a-a30c-4bdb-9e01-ab1b96f74d0d)
+
+![image](https://github.com/waku-org/nwaku/assets/128452529/5c5b0393-6a44-4663-b589-de4011683afd)
+
+2. Five `nwaku-postgres-additional` inserting messages plus 50 `db-postgres-hammer` making 10 `selects` per second each.
+![image](https://github.com/waku-org/nwaku/assets/128452529/78e63b92-5f99-4b9d-8fbd-04d30ba534ec)
+![image](https://github.com/waku-org/nwaku/assets/128452529/a20d2dad-fba9-4ee7-832f-c3cec9ef156a)
+
+In this case, the insert time gets more spread because the insert operations are shared amongst five more nodes. The _Store_ query time remains the same on average.
+
+3. Five `nwaku-postgres-additional` inserting messages plus 100 `db-postgres-hammer` making 10 `selects` per second each.
+![image](https://github.com/waku-org/nwaku/assets/128452529/88575d0c-3190-4687-aecf-4da4eb26a8c3)
+![image](https://github.com/waku-org/nwaku/assets/128452529/b4d06802-a518-440a-b2b6-5f9347d97bf1)
+
+
+
+
+
+
