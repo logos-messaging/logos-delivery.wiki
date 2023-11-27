@@ -196,7 +196,7 @@ Notice that we usually have a rate below 1100 req/minute in _status.prod_ fleet 
 
 -----------------------------
 
-## Performance analysis when multiple nodes connect to a single database
+## Multiple nodes & one single database
 
 This study aims to look for possible issues when having only one single database while several Waku nodes insert or retrieve data from it.
 The following diagram shows the scenery used for such analysis.
