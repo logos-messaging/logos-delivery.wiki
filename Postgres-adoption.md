@@ -222,15 +222,17 @@ The following shows the results
 
 ![image](https://github.com/waku-org/nwaku/assets/128452529/5c5b0393-6a44-4663-b589-de4011683afd)
 
-2. Five `nwaku-postgres-additional` inserting messages plus 50 `db-postgres-hammer` making 10 `selects` per second each.
+2. Five `nwaku-postgres-additional` inserting messages plus 50 `db-postgres-hammer` making 10 `selects` per second.
 ![image](https://github.com/waku-org/nwaku/assets/128452529/78e63b92-5f99-4b9d-8fbd-04d30ba534ec)
 ![image](https://github.com/waku-org/nwaku/assets/128452529/a20d2dad-fba9-4ee7-832f-c3cec9ef156a)
 
 In this case, the insert time gets more spread because the insert operations are shared amongst five more nodes. The _Store_ query time remains the same on average.
 
-3. Five `nwaku-postgres-additional` inserting messages plus 100 `db-postgres-hammer` making 10 `selects` per second each.
-![image](https://github.com/waku-org/nwaku/assets/128452529/88575d0c-3190-4687-aecf-4da4eb26a8c3)
-![image](https://github.com/waku-org/nwaku/assets/128452529/b4d06802-a518-440a-b2b6-5f9347d97bf1)
+3. Five `nwaku-postgres-additional` inserting messages plus 100 `db-postgres-hammer` making 10 `selects` per second.
+This case is similar to 2. but stressing more the database.
+![image](https://github.com/waku-org/nwaku/assets/128452529/f763a03d-a1bd-4f0c-ac73-bda2e5591087)
+![image](https://github.com/waku-org/nwaku/assets/128452529/f3becdf0-5eea-407a-ba9d-5eeb008a9614)
+
 
 
 
